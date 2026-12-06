@@ -1,0 +1,150 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-page: 238 241 244;
+  --color-surface: 247 249 251;
+  --color-elevated: 255 255 255;
+  --color-ink: 18 22 29;
+  --color-muted: 85 96 112;
+  --color-soft: 132 144 160;
+  --color-line: 213 219 227;
+  --color-accent: 31 75 58;
+  --color-accent-deep: 22 54 43;
+  --color-copper: 154 90 50;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.7;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 8% -8%, rgba(31, 75, 58, 0.07), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 100% 0%, rgba(154, 90, 50, 0.06), transparent 50%),
+      linear-gradient(180deg, #f5f7fa 0%, #eef1f4 45%, #e8ecf1 100%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(31, 75, 58, 0.18);
+    color: rgb(var(--color-ink));
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply w-full py-section relative;
+  }
+
+  .section-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3;
+  }
+
+  .section-title {
+    @apply font-heading font-bold text-3xl md:text-4xl lg:text-[2.75rem] text-ink tracking-brand leading-[1.1];
+  }
+
+  .section-copy {
+    @apply font-sans text-muted max-w-content leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-accent text-surface font-medium px-6 py-3.5 transition-all duration-300 hover:bg-accent-deep hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-line text-ink font-medium px-6 py-3.5 transition-all duration-300 hover:border-accent hover:text-accent hover:-translate-y-0.5;
+  }
+
+  .skill-chip {
+    @apply inline-flex items-center px-3 py-1.5 font-mono text-[12px] text-muted border border-line bg-elevated/70 transition-all duration-300;
+  }
+
+  .skill-chip:hover {
+    @apply text-accent border-accent/40;
+  }
+
+  .input-field {
+    @apply w-full bg-elevated border border-line px-4 py-3.5 text-ink placeholder-soft outline-none transition-all duration-300;
+  }
+
+  .input-field:focus {
+    @apply border-accent;
+    box-shadow: 0 0 0 3px rgba(31, 75, 58, 0.12);
+  }
+
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(20, 24, 32, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 24, 32, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+  }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .nav-link.active {
+    @apply text-accent;
+  }
+
+  .timeline-rail {
+    @apply absolute left-[7px] top-3 bottom-0 w-px bg-line;
+  }
+
+  .timeline-dot {
+    @apply absolute left-0 top-2 w-4 h-4 rounded-full border-2 border-accent bg-page;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-page));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-line));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--color-page));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-soft));
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
